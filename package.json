@@ -5,6 +5,7 @@
   "main": "src/index.mjs",
   "scripts": {
     "start": "node src/index.mjs",
+    "gate": "node src/gate-cli.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "keywords": [],
