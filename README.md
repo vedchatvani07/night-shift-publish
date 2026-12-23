@@ -37,3 +37,5 @@ An automated night-shift maintenance daemon that continuously keeps repositories
    ```bash
    npm run gate
    ```
+
+Run logs and the morning report are in the runs/ folder.
