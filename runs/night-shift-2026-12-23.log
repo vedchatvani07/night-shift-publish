@@ -1,0 +1,439 @@
+[2026-12-23T11:09:44.246Z] [INFO] Night Shift started {"targetRepo":"C:\\Users\\VED\\night-shift-target","sonarProjectKey":"vedchatvani07_night-shift-target","shiftHours":6.016666666666667,"intervalMinutes":30}
+[2026-12-23T11:09:44.248Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T11:09:45.090Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T11:09:45.091Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T11:09:45.092Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T11:09:45.092Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T11:09:45.560Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T11:09:45.561Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T11:09:45.562Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T11:09:46.744Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T11:09:47.200Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T11:09:47.670Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T11:09:48.118Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T11:09:48.580Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T11:09:49.037Z] [INFO] no flaky tests found
+[2026-12-23T11:09:49.038Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T11:09:49.039Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T11:09:49.039Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T11:09:49.040Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T11:09:49.988Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23A {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":13}
+[2026-12-23T11:09:49.989Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T11:09:50.002Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23A
+[2026-12-23T11:09:51.744Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23A
+[2026-12-23T11:10:01.523Z] [INFO] Night Shift started {"targetRepo":"C:\\Users\\VED\\night-shift-target","sonarProjectKey":"vedchatvani07_night-shift-target","shiftHours":6.016666666666667,"intervalMinutes":30}
+[2026-12-23T11:10:01.525Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T11:10:02.261Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T11:10:02.263Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T11:10:02.266Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T11:10:02.267Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T11:10:02.762Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T11:10:02.764Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T11:10:02.764Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T11:10:03.837Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T11:10:04.296Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T11:10:04.757Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T11:10:05.211Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T11:10:05.693Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T11:10:06.153Z] [INFO] no flaky tests found
+[2026-12-23T11:10:06.153Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T11:10:06.154Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T11:10:06.154Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T11:10:06.155Z] [INFO] Resuming in-progress issue AaKdYqGmf2dBKbidS23A
+[2026-12-23T11:10:06.156Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T11:10:06.160Z] [INFO] Resuming AaKdYqGmf2dBKbidS23A from saved checkpoint (superstep 1)
+[2026-12-23T11:10:06.168Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23A
+[2026-12-23T11:10:23.801Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23A
+[2026-12-23T11:10:30.165Z] [INFO] Fixer: opened PR #10 (https://github.com/vedchatvani07/night-shift-target/pull/10)
+[2026-12-23T11:10:30.167Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #10
+[2026-12-23T11:11:09.193Z] [INFO] Verifier: merged PR #10 for AaKdYqGmf2dBKbidS23A
+[2026-12-23T11:11:09.200Z] [INFO] job finished {"job":"sonarqube","reason":"Resumed issue AaKdYqGmf2dBKbidS23A"}
+[2026-12-23T11:11:09.201Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T11:11:09.202Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T11:11:09.202Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T11:11:09.203Z] [INFO] Sleeping 1732s until next check
+[2026-12-23T11:40:01.536Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T11:40:02.502Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T11:40:02.504Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T11:40:02.508Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T11:40:02.509Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T11:40:04.194Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T11:40:04.198Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T11:40:04.199Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T11:40:05.998Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T11:40:07.551Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T11:40:09.144Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T11:40:10.762Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T11:40:12.417Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T11:40:13.993Z] [INFO] no flaky tests found
+[2026-12-23T11:40:13.994Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T11:40:13.999Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T11:40:14.000Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T11:40:14.001Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T11:40:14.505Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23B {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":22}
+[2026-12-23T11:40:14.507Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T11:40:14.519Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23B
+[2026-12-23T11:40:16.872Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23B
+[2026-12-23T11:40:35.109Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23B
+[2026-12-23T11:40:43.996Z] [INFO] Fixer: opened PR #11 (https://github.com/vedchatvani07/night-shift-target/pull/11)
+[2026-12-23T11:40:44.002Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #11
+[2026-12-23T11:41:27.509Z] [INFO] Verifier: merged PR #11 for AaKdYqGmf2dBKbidS23B
+[2026-12-23T11:41:27.534Z] [INFO] Workflow result: {"id":"workflow_run_f9b72c1c-4c54-4b2d-bd75-b84a9c1daf7e","workflowId":"night-shift-fix-verify","traceId":"trace_197faad6-6900-4805-808f-76adad40385f","status":"succeeded","startedAt":"2026-12-23T11:40:14.512Z","endedAt":"2026-12-23T11:41:27.527Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23B","prNumber":11,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/11"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T11:40:14.512Z","endedAt":"2026-12-23T11:40:14.513Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23B","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":22},"output":{"issueKey":"AaKdYqGmf2dBKbidS23B","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":22}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T11:40:14.518Z","endedAt":"2026-12-23T11:40:16.868Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23B","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":22},"output":{"id":"tool_call_24ce1d84-a317-4a51-81d9-ef5a530c4091","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23B"},"metadata":{"durationMs":2350}},"toolResult":{"id":"tool_call_24ce1d84-a317-4a51-81d9-ef5a530c4091","name":"fixer_prepare","ok":true,"c
+[2026-12-23T11:41:27.541Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23B"}
+[2026-12-23T11:41:27.543Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T11:41:27.547Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T11:41:27.548Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T11:41:27.549Z] [INFO] Sleeping 1714s until next check
+[2026-12-23T12:10:01.541Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T12:10:02.614Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T12:10:02.616Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T12:10:02.621Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T12:10:02.622Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T12:10:04.356Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T12:10:04.361Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T12:10:04.363Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T12:10:06.277Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T12:10:08.016Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T12:10:09.797Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T12:10:11.548Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T12:10:13.375Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T12:10:15.269Z] [INFO] no flaky tests found
+[2026-12-23T12:10:15.270Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T12:10:15.275Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T12:10:15.276Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T12:10:15.277Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T12:10:15.853Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23C {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":22}
+[2026-12-23T12:10:15.855Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T12:10:15.866Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23C
+[2026-12-23T12:10:18.573Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23C
+[2026-12-23T12:10:43.488Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23C
+[2026-12-23T12:10:52.746Z] [INFO] Fixer: opened PR #12 (https://github.com/vedchatvani07/night-shift-target/pull/12)
+[2026-12-23T12:10:52.754Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #12
+[2026-12-23T12:11:34.536Z] [INFO] Verifier: merged PR #12 for AaKdYqGmf2dBKbidS23C
+[2026-12-23T12:11:34.558Z] [INFO] Workflow result: {"id":"workflow_run_08a9fa18-e85c-4fcf-aac9-f57f84405c07","workflowId":"night-shift-fix-verify","traceId":"trace_2f71d14f-d5d2-44fe-aaee-2578b04584c9","status":"succeeded","startedAt":"2026-12-23T12:10:15.859Z","endedAt":"2026-12-23T12:11:34.554Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23C","prNumber":12,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/12"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T12:10:15.860Z","endedAt":"2026-12-23T12:10:15.860Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23C","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":22},"output":{"issueKey":"AaKdYqGmf2dBKbidS23C","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":22}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T12:10:15.865Z","endedAt":"2026-12-23T12:10:18.566Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23C","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":22},"output":{"id":"tool_call_7c599bd2-ad62-4d7a-ba7f-1542d9fb5f82","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23C"},"metadata":{"durationMs":2700}},"toolResult":{"id":"tool_call_7c599bd2-ad62-4d7a-ba7f-1542d9f
+[2026-12-23T12:11:34.565Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23C"}
+[2026-12-23T12:11:34.566Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T12:11:34.568Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T12:11:34.569Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T12:11:34.570Z] [INFO] Sleeping 1707s until next check
+[2026-12-23T12:40:01.560Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T12:40:02.858Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T12:40:02.859Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T12:40:02.864Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T12:40:02.865Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T12:40:04.703Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T12:40:04.709Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T12:40:04.710Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T12:40:06.779Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T12:40:08.425Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T12:40:10.132Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T12:40:11.775Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T12:40:13.635Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T12:40:15.437Z] [INFO] no flaky tests found
+[2026-12-23T12:40:15.438Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T12:40:15.441Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T12:40:15.442Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T12:40:15.443Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T12:40:16.031Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23D {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":31}
+[2026-12-23T12:40:16.032Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T12:40:16.044Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23D
+[2026-12-23T12:40:18.760Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23D
+[2026-12-23T12:40:38.181Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23D
+[2026-12-23T12:40:47.277Z] [INFO] Fixer: opened PR #13 (https://github.com/vedchatvani07/night-shift-target/pull/13)
+[2026-12-23T12:40:47.288Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #13
+[2026-12-23T12:41:29.664Z] [INFO] Verifier: merged PR #13 for AaKdYqGmf2dBKbidS23D
+[2026-12-23T12:41:29.696Z] [INFO] Workflow result: {"id":"workflow_run_20b44fc7-e238-4724-aad5-347c64dce08a","workflowId":"night-shift-fix-verify","traceId":"trace_76ef7357-47ab-4139-b0cf-9c5400f2f89e","status":"succeeded","startedAt":"2026-12-23T12:40:16.039Z","endedAt":"2026-12-23T12:41:29.692Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23D","prNumber":13,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/13"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T12:40:16.039Z","endedAt":"2026-12-23T12:40:16.039Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23D","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":31},"output":{"issueKey":"AaKdYqGmf2dBKbidS23D","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":31}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T12:40:16.043Z","endedAt":"2026-12-23T12:40:18.754Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23D","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":31},"output":{"id":"tool_call_4ebc2e22-e7d8-4b7f-954e-6991e2b6060a","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23D"},"metadata":{"durationMs":2710}},"toolResult":{"id":"tool_call_4ebc2e22-e7d8-4b7f-954e-6991e2b6060a","name":"fixer_prepare","ok":true,"c
+[2026-12-23T12:41:29.701Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23D"}
+[2026-12-23T12:41:29.702Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T12:41:29.706Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T12:41:29.707Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T12:41:29.708Z] [INFO] Sleeping 1712s until next check
+[2026-12-23T13:10:01.572Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T13:10:03.033Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T13:10:03.034Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T13:10:03.039Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T13:10:03.040Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T13:10:05.520Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T13:10:05.526Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T13:10:05.527Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T13:10:09.180Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T13:10:10.965Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T13:10:12.745Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T13:10:14.487Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T13:10:16.287Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T13:10:17.997Z] [INFO] no flaky tests found
+[2026-12-23T13:10:17.998Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T13:10:18.003Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T13:10:18.004Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T13:10:18.006Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T13:10:18.867Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23E {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":31}
+[2026-12-23T13:10:18.869Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T13:10:18.881Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23E
+[2026-12-23T13:10:21.428Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23E
+[2026-12-23T13:10:47.912Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23E
+[2026-12-23T13:10:57.279Z] [INFO] Fixer: opened PR #14 (https://github.com/vedchatvani07/night-shift-target/pull/14)
+[2026-12-23T13:10:57.288Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #14
+[2026-12-23T13:11:39.853Z] [INFO] Verifier: merged PR #14 for AaKdYqGmf2dBKbidS23E
+[2026-12-23T13:11:39.884Z] [INFO] Workflow result: {"id":"workflow_run_a94b0726-f24e-4e0f-bb25-1a38b78d9898","workflowId":"night-shift-fix-verify","traceId":"trace_d152349f-0fd1-4f81-a046-bb7f55076591","status":"succeeded","startedAt":"2026-12-23T13:10:18.873Z","endedAt":"2026-12-23T13:11:39.877Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23E","prNumber":14,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/14"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T13:10:18.874Z","endedAt":"2026-12-23T13:10:18.874Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23E","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":31},"output":{"issueKey":"AaKdYqGmf2dBKbidS23E","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":31}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T13:10:18.880Z","endedAt":"2026-12-23T13:10:21.423Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23E","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":31},"output":{"id":"tool_call_64202d3a-cb67-426c-bcfb-0a8dcc1984a8","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23E"},"metadata":{"durationMs":2542}},"toolResult":{"id":"tool_call_64202d3a-cb67-426c-bcfb-0a8dcc1
+[2026-12-23T13:11:39.891Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23E"}
+[2026-12-23T13:11:39.893Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T13:11:39.895Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T13:11:39.896Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T13:11:39.897Z] [INFO] Sleeping 1702s until next check
+[2026-12-23T13:40:01.589Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T13:40:02.640Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T13:40:02.642Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T13:40:02.648Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T13:40:02.649Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T13:40:04.542Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T13:40:04.549Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T13:40:04.550Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T13:40:06.537Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T13:40:08.446Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T13:40:10.302Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T13:40:12.192Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T13:40:14.126Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T13:40:16.043Z] [INFO] no flaky tests found
+[2026-12-23T13:40:16.044Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T13:40:16.049Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T13:40:16.050Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T13:40:16.051Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T13:40:16.652Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23F {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":40}
+[2026-12-23T13:40:16.653Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T13:40:16.663Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23F
+[2026-12-23T13:40:19.639Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23F
+[2026-12-23T13:40:42.832Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23F
+[2026-12-23T13:40:52.038Z] [INFO] Fixer: opened PR #15 (https://github.com/vedchatvani07/night-shift-target/pull/15)
+[2026-12-23T13:40:52.046Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #15
+[2026-12-23T13:41:35.145Z] [INFO] Verifier: merged PR #15 for AaKdYqGmf2dBKbidS23F
+[2026-12-23T13:41:35.180Z] [INFO] Workflow result: {"id":"workflow_run_8055c9f6-934b-437a-9c6e-2dd15cac850a","workflowId":"night-shift-fix-verify","traceId":"trace_9cf238e2-95c5-4235-a3c6-7bd953b5ae3e","status":"succeeded","startedAt":"2026-12-23T13:40:16.657Z","endedAt":"2026-12-23T13:41:35.173Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23F","prNumber":15,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/15"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T13:40:16.657Z","endedAt":"2026-12-23T13:40:16.657Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23F","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":40},"output":{"issueKey":"AaKdYqGmf2dBKbidS23F","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":40}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T13:40:16.663Z","endedAt":"2026-12-23T13:40:19.633Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23F","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":40},"output":{"id":"tool_call_18cc0a7e-3918-4942-b6b3-abb78970e1e6","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23F"},"metadata":{"durationMs":2970}},"toolResult":{"id":"tool_call_18cc0a7e-3918-4942-b6b3-abb78970e1e6","name":"fixer_prepare","ok":true,"c
+[2026-12-23T13:41:35.187Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23F"}
+[2026-12-23T13:41:35.189Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T13:41:35.193Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T13:41:35.194Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T13:41:35.195Z] [INFO] Sleeping 1706s until next check
+[2026-12-23T14:10:01.601Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T14:10:02.544Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T14:10:02.547Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T14:10:02.554Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T14:10:02.557Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T14:10:04.155Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T14:10:04.158Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T14:10:04.159Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T14:10:06.201Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T14:10:07.634Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T14:10:09.106Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T14:10:10.485Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T14:10:11.842Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T14:10:13.243Z] [INFO] no flaky tests found
+[2026-12-23T14:10:13.245Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T14:10:13.249Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T14:10:13.250Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T14:10:13.251Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T14:10:13.927Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23G {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":40}
+[2026-12-23T14:10:13.931Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T14:10:13.942Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23G
+[2026-12-23T14:10:16.293Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23G
+[2026-12-23T14:10:39.560Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23G
+[2026-12-23T14:10:47.637Z] [INFO] Fixer: opened PR #16 (https://github.com/vedchatvani07/night-shift-target/pull/16)
+[2026-12-23T14:10:47.646Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #16
+[2026-12-23T14:11:30.653Z] [INFO] Verifier: merged PR #16 for AaKdYqGmf2dBKbidS23G
+[2026-12-23T14:11:30.703Z] [INFO] Workflow result: {"id":"workflow_run_60396ddb-9589-4d14-832a-16aec5a8d876","workflowId":"night-shift-fix-verify","traceId":"trace_50f765db-0e09-43d9-ae84-2a4c34a6056e","status":"succeeded","startedAt":"2026-12-23T14:10:13.937Z","endedAt":"2026-12-23T14:11:30.699Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23G","prNumber":16,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/16"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T14:10:13.937Z","endedAt":"2026-12-23T14:10:13.937Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23G","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":40},"output":{"issueKey":"AaKdYqGmf2dBKbidS23G","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":40}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T14:10:13.942Z","endedAt":"2026-12-23T14:10:16.289Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23G","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":40},"output":{"id":"tool_call_4e29dc1a-e192-40a5-804d-5a3e207aee7e","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23G"},"metadata":{"durationMs":2347}},"toolResult":{"id":"tool_call_4e29dc1a-e192-40a5-804d-5a3e207
+[2026-12-23T14:11:30.706Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23G"}
+[2026-12-23T14:11:30.707Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T14:11:30.710Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T14:11:30.711Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T14:11:30.712Z] [INFO] Sleeping 1711s until next check
+[2026-12-23T14:40:01.604Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T14:40:02.507Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T14:40:02.508Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T14:40:02.514Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T14:40:02.515Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T14:40:04.467Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T14:40:04.473Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T14:40:04.474Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T14:40:06.362Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T14:40:08.025Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T14:40:09.778Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T14:40:11.535Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T14:40:13.290Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T14:40:15.086Z] [INFO] no flaky tests found
+[2026-12-23T14:40:15.087Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T14:40:15.091Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T14:40:15.094Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T14:40:15.095Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T14:40:15.532Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23H {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":49}
+[2026-12-23T14:40:15.534Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T14:40:15.546Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23H
+[2026-12-23T14:40:18.047Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23H
+[2026-12-23T14:40:44.756Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23H
+[2026-12-23T14:40:53.265Z] [INFO] Fixer: opened PR #17 (https://github.com/vedchatvani07/night-shift-target/pull/17)
+[2026-12-23T14:40:53.279Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #17
+[2026-12-23T14:41:35.084Z] [INFO] Verifier: merged PR #17 for AaKdYqGmf2dBKbidS23H
+[2026-12-23T14:41:35.111Z] [INFO] Workflow result: {"id":"workflow_run_b5ae6c8e-0189-4914-9626-d2cf4d9c5b7d","workflowId":"night-shift-fix-verify","traceId":"trace_de01481d-e8ee-4831-b17c-0640f4977748","status":"succeeded","startedAt":"2026-12-23T14:40:15.538Z","endedAt":"2026-12-23T14:41:35.106Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23H","prNumber":17,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/17"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T14:40:15.538Z","endedAt":"2026-12-23T14:40:15.539Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23H","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":49},"output":{"issueKey":"AaKdYqGmf2dBKbidS23H","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":49}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T14:40:15.545Z","endedAt":"2026-12-23T14:40:18.041Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23H","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":49},"output":{"id":"tool_call_3c92850d-be31-4909-9fa2-8eb4dc47bd67","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23H"},"metadata":{"durationMs":2495}},"toolResult":{"id":"tool_call_3c92850d-be31-4909-9fa2-8eb4dc47bd67","name":"fixer_prepare","ok":true,"c
+[2026-12-23T14:41:35.117Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23H"}
+[2026-12-23T14:41:35.118Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T14:41:35.120Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T14:41:35.121Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T14:41:35.122Z] [INFO] Sleeping 1706s until next check
+[2026-12-23T15:10:01.615Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T15:10:02.485Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T15:10:02.487Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T15:10:02.494Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T15:10:02.496Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T15:10:04.436Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T15:10:04.442Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T15:10:04.443Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T15:10:06.345Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T15:10:08.069Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T15:10:09.846Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T15:10:11.622Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T15:10:13.473Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T15:10:15.266Z] [INFO] no flaky tests found
+[2026-12-23T15:10:15.267Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T15:10:15.269Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T15:10:15.270Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T15:10:15.270Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T15:10:16.220Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23I {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":49}
+[2026-12-23T15:10:16.222Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T15:10:16.235Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23I
+[2026-12-23T15:10:18.659Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23I
+[2026-12-23T15:10:39.663Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23I
+[2026-12-23T15:10:48.456Z] [INFO] Fixer: opened PR #18 (https://github.com/vedchatvani07/night-shift-target/pull/18)
+[2026-12-23T15:10:48.464Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #18
+[2026-12-23T15:11:28.490Z] [INFO] Verifier: merged PR #18 for AaKdYqGmf2dBKbidS23I
+[2026-12-23T15:11:28.496Z] [INFO] Workflow result: {"id":"workflow_run_af540252-3471-4cc0-9cbf-de1f6c4afc8d","workflowId":"night-shift-fix-verify","traceId":"trace_ddc09708-4b24-4a79-94b8-9e15bd4498ff","status":"succeeded","startedAt":"2026-12-23T15:10:16.227Z","endedAt":"2026-12-23T15:11:28.495Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23I","prNumber":18,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/18"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T15:10:16.228Z","endedAt":"2026-12-23T15:10:16.228Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23I","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":49},"output":{"issueKey":"AaKdYqGmf2dBKbidS23I","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":49}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T15:10:16.234Z","endedAt":"2026-12-23T15:10:18.655Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23I","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":49},"output":{"id":"tool_call_436342bd-309a-4dcc-a711-eb6bbd4c0ba6","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23I"},"metadata":{"durationMs":2420}},"toolResult":{"id":"tool_call_436342bd-309a-4dcc-a711-eb6bbd4
+[2026-12-23T15:11:28.498Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23I"}
+[2026-12-23T15:11:28.498Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T15:11:28.499Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T15:11:28.499Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T15:11:28.499Z] [INFO] Sleeping 1713s until next check
+[2026-12-23T15:40:01.624Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T15:40:02.527Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T15:40:02.528Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T15:40:02.534Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T15:40:02.535Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T15:40:04.414Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T15:40:04.420Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T15:40:04.421Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T15:40:06.312Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T15:40:08.124Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T15:40:09.932Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T15:40:11.765Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T15:40:13.549Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T15:40:15.298Z] [INFO] no flaky tests found
+[2026-12-23T15:40:15.299Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T15:40:15.304Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T15:40:15.305Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T15:40:15.306Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T15:40:16.042Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23J {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":58}
+[2026-12-23T15:40:16.043Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T15:40:16.054Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23J
+[2026-12-23T15:40:18.544Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23J
+[2026-12-23T15:40:46.324Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23J
+[2026-12-23T15:40:54.664Z] [INFO] Fixer: opened PR #19 (https://github.com/vedchatvani07/night-shift-target/pull/19)
+[2026-12-23T15:40:54.672Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #19
+[2026-12-23T15:41:36.142Z] [INFO] Verifier: merged PR #19 for AaKdYqGmf2dBKbidS23J
+[2026-12-23T15:41:36.180Z] [INFO] Workflow result: {"id":"workflow_run_3704e5a7-701a-4e5f-8b6d-41174b75f2f8","workflowId":"night-shift-fix-verify","traceId":"trace_a4078a55-a0f6-45b5-a107-ab290bd346a5","status":"succeeded","startedAt":"2026-12-23T15:40:16.048Z","endedAt":"2026-12-23T15:41:36.174Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23J","prNumber":19,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/19"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T15:40:16.048Z","endedAt":"2026-12-23T15:40:16.048Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23J","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":58},"output":{"issueKey":"AaKdYqGmf2dBKbidS23J","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":58}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T15:40:16.054Z","endedAt":"2026-12-23T15:40:18.537Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23J","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":58},"output":{"id":"tool_call_ea399412-39a9-4a50-b5a9-16c3ad5e0441","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23J"},"metadata":{"durationMs":2483}},"toolResult":{"id":"tool_call_ea399412-39a9-4a50-b5a9-16c3ad5e0441","name":"fixer_prepare","ok":true,"c
+[2026-12-23T15:41:36.187Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23J"}
+[2026-12-23T15:41:36.189Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T15:41:36.193Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T15:41:36.195Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T15:41:36.196Z] [INFO] Sleeping 1705s until next check
+[2026-12-23T16:10:01.629Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T16:10:02.638Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T16:10:02.640Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T16:10:02.646Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T16:10:02.647Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T16:10:04.496Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T16:10:04.503Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T16:10:04.505Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T16:10:06.413Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T16:10:08.197Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T16:10:09.957Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T16:10:11.767Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T16:10:13.591Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T16:10:15.366Z] [INFO] no flaky tests found
+[2026-12-23T16:10:15.370Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T16:10:15.377Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T16:10:15.379Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T16:10:15.380Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T16:10:15.977Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23K {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":58}
+[2026-12-23T16:10:15.979Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T16:10:15.990Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23K
+[2026-12-23T16:10:18.589Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23K
+[2026-12-23T16:11:07.223Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23K
+[2026-12-23T16:11:15.539Z] [INFO] Fixer: opened PR #20 (https://github.com/vedchatvani07/night-shift-target/pull/20)
+[2026-12-23T16:11:15.548Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #20
+[2026-12-23T16:11:57.598Z] [INFO] Verifier: merged PR #20 for AaKdYqGmf2dBKbidS23K
+[2026-12-23T16:11:57.631Z] [INFO] Workflow result: {"id":"workflow_run_61a85df9-9fa5-4dd2-9b32-40d1df7e35ff","workflowId":"night-shift-fix-verify","traceId":"trace_5371c20f-2bad-4dae-8d6d-ded2e61b8722","status":"succeeded","startedAt":"2026-12-23T16:10:15.982Z","endedAt":"2026-12-23T16:11:57.626Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23K","prNumber":20,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/20"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T16:10:15.983Z","endedAt":"2026-12-23T16:10:15.983Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23K","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":58},"output":{"issueKey":"AaKdYqGmf2dBKbidS23K","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":58}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T16:10:15.989Z","endedAt":"2026-12-23T16:10:18.586Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23K","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":58},"output":{"id":"tool_call_be7e8794-982b-4963-90a6-462906fa1c0e","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23K"},"metadata":{"durationMs":2596}},"toolResult":{"id":"tool_call_be7e8794-982b-4963-90a6-462906f
+[2026-12-23T16:11:57.639Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23K"}
+[2026-12-23T16:11:57.640Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T16:11:57.642Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T16:11:57.643Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T16:11:57.644Z] [INFO] Sleeping 1684s until next check
+[2026-12-23T16:40:01.637Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T16:40:02.550Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T16:40:02.551Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T16:40:02.558Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T16:40:02.559Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T16:40:04.500Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T16:40:04.507Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T16:40:04.508Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T16:40:06.420Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T16:40:08.107Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T16:40:09.907Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T16:40:11.677Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T16:40:13.447Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T16:40:15.242Z] [INFO] no flaky tests found
+[2026-12-23T16:40:15.243Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T16:40:15.247Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T16:40:15.248Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T16:40:15.249Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T16:40:15.951Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23L {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":67}
+[2026-12-23T16:40:15.953Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T16:40:15.963Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23L
+[2026-12-23T16:40:18.372Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23L
+[2026-12-23T16:40:39.541Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23L
+[2026-12-23T16:40:48.057Z] [INFO] Fixer: opened PR #21 (https://github.com/vedchatvani07/night-shift-target/pull/21)
+[2026-12-23T16:40:48.064Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #21
+[2026-12-23T16:41:29.713Z] [INFO] Verifier: merged PR #21 for AaKdYqGmf2dBKbidS23L
+[2026-12-23T16:41:29.747Z] [INFO] Workflow result: {"id":"workflow_run_dc32bebe-56da-42ea-9dcb-590b59299aa8","workflowId":"night-shift-fix-verify","traceId":"trace_20b21c26-7b2b-4b19-8336-e035e3d0c678","status":"succeeded","startedAt":"2026-12-23T16:40:15.956Z","endedAt":"2026-12-23T16:41:29.742Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23L","prNumber":21,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/21"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T16:40:15.956Z","endedAt":"2026-12-23T16:40:15.956Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23L","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":67},"output":{"issueKey":"AaKdYqGmf2dBKbidS23L","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":67}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T16:40:15.961Z","endedAt":"2026-12-23T16:40:18.364Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23L","message":"'result' is assigned to itself.","component":"vedchatvani07_night-shift-target:src/legacy.js","line":67},"output":{"id":"tool_call_b224a13d-56e5-4287-ae20-32498d455353","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23L"},"metadata":{"durationMs":2401}},"toolResult":{"id":"tool_call_b224a13d-56e5-4287-ae20-32498d455353","name":"fixer_prepare","ok":true,"c
+[2026-12-23T16:41:29.753Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23L"}
+[2026-12-23T16:41:29.754Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T16:41:29.757Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T16:41:29.758Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T16:41:29.759Z] [INFO] Sleeping 1712s until next check
+[2026-12-23T17:10:01.645Z] [INFO] job started {"job":"triage","reason":"Listing open issues with no labels"}
+[2026-12-23T17:10:02.541Z] [INFO] Triage: classifying issue #7: "How should PORT be configured for local development?"
+[2026-12-23T17:10:02.543Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T17:10:02.549Z] [ERROR] failed {"job":"triage","reason":"config.modelProvider.chat is not a function"}
+[2026-12-23T17:10:02.550Z] [INFO] job started {"job":"deps","reason":"Checking for patch-level dependencies updates"}
+[2026-12-23T17:10:04.460Z] [INFO] skipped {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T17:10:04.466Z] [INFO] job finished {"job":"deps","reason":"No patch-level updates found"}
+[2026-12-23T17:10:04.468Z] [INFO] job started {"job":"flakyTest","reason":"Running 5 test suite passes to detect flaky tests"}
+[2026-12-23T17:10:06.359Z] [INFO] Flaky test: running test suite pass 1/5
+[2026-12-23T17:10:08.168Z] [INFO] Flaky test: running test suite pass 2/5
+[2026-12-23T17:10:09.958Z] [INFO] Flaky test: running test suite pass 3/5
+[2026-12-23T17:10:11.677Z] [INFO] Flaky test: running test suite pass 4/5
+[2026-12-23T17:10:13.502Z] [INFO] Flaky test: running test suite pass 5/5
+[2026-12-23T17:10:15.319Z] [INFO] no flaky tests found
+[2026-12-23T17:10:15.320Z] [INFO] skipped {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T17:10:15.326Z] [INFO] job finished {"job":"flakyTest","reason":"no flaky tests found"}
+[2026-12-23T17:10:15.327Z] [INFO] job started {"job":"sonarqube","reason":"Checking SonarQube Cloud for open issues"}
+[2026-12-23T17:10:15.328Z] [INFO] Scout: checking SonarQube Cloud for open issues
+[2026-12-23T17:10:16.388Z] [INFO] Scout: picked issue AaKdYqGmf2dBKbidS23M {"component":"vedchatvani07_night-shift-target:src/legacy.js","line":67}
+[2026-12-23T17:10:16.391Z] [INFO] Using model provider: openrouter/free
+[2026-12-23T17:10:16.402Z] [INFO] Fixer: preparing branch for AaKdYqGmf2dBKbidS23M
+[2026-12-23T17:10:19.120Z] [INFO] Fixer: running tirion --prompt for AaKdYqGmf2dBKbidS23M
+[2026-12-23T17:10:36.837Z] [INFO] Fixer: committing and opening PR for AaKdYqGmf2dBKbidS23M
+[2026-12-23T17:10:46.231Z] [INFO] Fixer: opened PR #22 (https://github.com/vedchatvani07/night-shift-target/pull/22)
+[2026-12-23T17:10:46.240Z] [INFO] Verifier: checking tests and SonarQube quality gate for PR #22
+[2026-12-23T17:11:28.176Z] [INFO] Verifier: merged PR #22 for AaKdYqGmf2dBKbidS23M
+[2026-12-23T17:11:28.205Z] [INFO] Workflow result: {"id":"workflow_run_6f74b57f-66b6-414a-94fe-699dd593a46a","workflowId":"night-shift-fix-verify","traceId":"trace_362ac62f-4220-40e8-ae5c-31af94e5e0a9","status":"succeeded","startedAt":"2026-12-23T17:10:16.395Z","endedAt":"2026-12-23T17:11:28.200Z","supersteps":6,"output":{"outcome":"fixed","issueKey":"AaKdYqGmf2dBKbidS23M","prNumber":22,"prUrl":"https://github.com/vedchatvani07/night-shift-target/pull/22"},"steps":[{"nodeId":"input","kind":"input","status":"succeeded","superstep":0,"startedAt":"2026-12-23T17:10:16.395Z","endedAt":"2026-12-23T17:10:16.396Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23M","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":67},"output":{"issueKey":"AaKdYqGmf2dBKbidS23M","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":67}},{"nodeId":"fixer_prepare","kind":"tool","status":"succeeded","superstep":1,"startedAt":"2026-12-23T17:10:16.402Z","endedAt":"2026-12-23T17:10:19.116Z","input":{"issueKey":"AaKdYqGmf2dBKbidS23M","message":"Use 'Number.isNaN()' to check for 'NaN' value","component":"vedchatvani07_night-shift-target:src/legacy.js","line":67},"output":{"id":"tool_call_bea4b0b4-1c95-48eb-98b3-6b59da0f73c8","name":"fixer_prepare","ok":true,"content":{"stillOpen":true,"branchName":"fix/sonar-AaKdYqGmf2dBKbidS23M"},"metadata":{"durationMs":2714}},"toolResult":{"id":"tool_call_bea4b0b4-1c95-48eb-98b3-6b59da0
+[2026-12-23T17:11:28.213Z] [INFO] job finished {"job":"sonarqube","reason":"Processed issue AaKdYqGmf2dBKbidS23M"}
+[2026-12-23T17:11:28.215Z] [INFO] job started {"job":"report","reason":"Generating morning report"}
+[2026-12-23T17:11:28.217Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T17:11:28.219Z] [INFO] job finished {"job":"report","reason":"Report written to runs\\morning-report-2026-12-23.md"}
+[2026-12-23T17:11:28.222Z] [INFO] Reporter: wrote morning report to runs\morning-report-2026-12-23.md
+[2026-12-23T17:11:28.225Z] [INFO] Night Shift finished {"reportPath":"runs\\morning-report-2026-12-23.md"}
