@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { StateStore } from "../src/state.mjs";
@@ -192,6 +192,312 @@ test("empty queue logs and morning report lists fixed, failed, and needs_me", as
     assert.match(report, /ISS-2/);
     assert.match(report, /## Needs Me \(1\)/);
     assert.match(report, /ISS-3/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a restart does not repeat a finished label or PR", async () => {
+  const dir = makeTempDir();
+  try {
+    const stateFile = join(dir, "state.json");
+    const stateStore = new StateStore(stateFile);
+    const logger = new Logger({ runsDir: join(dir, "runs"), filename: "restart-no-repeat.log" });
+    const state = stateStore.load();
+
+    const config = {
+      githubRepo: "test/repo",
+      targetRepo: dir,
+      testCommand: "npm test",
+      sonarUrl: "https://sonarcloud.io",
+      sonarToken: "tok",
+      sonarProjectKey: "proj"
+    };
+
+    let triageLabelCalls = 0;
+    let depsPrCalls = 0;
+    let flakyPrCalls = 0;
+
+    const deps = {
+      listUnlabeledIssues: async () => [
+        { number: 101, title: "Crash on startup", body: "Fix it", labels: [] }
+      ],
+      addIssueLabel: async () => {
+        triageLabelCalls += 1;
+      },
+      classifyIssue: async () => "bug",
+      getNpmOutdated: async () => ({
+        "pkg-patch": { current: "1.0.0", wanted: "1.0.1", latest: "1.0.1" }
+      }),
+      installPackage: async () => {},
+      gh: {
+        pullMain: async () => {},
+        createOrCheckoutBranch: async () => {},
+        commitAndPush: async () => {},
+        openPr: async (targetRepo, { branchName }) => {
+          if (branchName.startsWith("deps/")) {
+            depsPrCalls += 1;
+            return { prNumber: 201, prUrl: "https://github.com/test/repo/pull/201" };
+          }
+          if (branchName.startsWith("flaky/")) {
+            flakyPrCalls += 1;
+            return { prNumber: 301, prUrl: "https://github.com/test/repo/pull/301" };
+          }
+          return { prNumber: 999, prUrl: "https://github.com/test/repo/pull/999" };
+        },
+        runTests: async () => true,
+        runCmd: async () => ({ stdout: "", stderr: "" })
+      },
+      // First 5 runs on main: run 2 fails, runs 1, 3, 4, 5 pass (flaky test)
+      // Then verification 5 runs: all 5 pass
+      runTestRun: (() => {
+        let callCount = 0;
+        return async () => {
+          callCount += 1;
+          if (callCount === 2) {
+            return { passed: false, failedTests: ["test-a"], stdout: "", stderr: "✖ test-a (5ms)" };
+          }
+          return { passed: true, failedTests: [], stdout: "", stderr: "" };
+        };
+      })(),
+      fixFlakyTest: async () => {}
+    };
+
+    // First cycle run
+    await runTick({ config, stateStore, state, logger, sleep: async () => {}, deps });
+
+    assert.equal(triageLabelCalls, 1, "Triage should label the issue once");
+    assert.equal(depsPrCalls, 1, "Deps should open PR once");
+    assert.equal(flakyPrCalls, 1, "Flaky test should open PR once");
+
+    // Second cycle run (simulating restart with new StateStore loaded from same state file)
+    const storeAfterRestart = new StateStore(stateFile);
+    const stateAfterRestart = storeAfterRestart.load();
+    const logger2 = new Logger({ runsDir: join(dir, "runs"), filename: "restart-no-repeat-2.log" });
+
+    await runTick({ config, stateStore: storeAfterRestart, state: stateAfterRestart, logger: logger2, sleep: async () => {}, deps });
+
+    assert.equal(triageLabelCalls, 1, "Triage should not repeat finished label after restart");
+    assert.equal(depsPrCalls, 1, "Deps should not repeat finished PR after restart");
+    assert.equal(flakyPrCalls, 1, "Flaky test should not repeat finished PR after restart");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a flaky test is only reported when runs disagree", async () => {
+  const dir = makeTempDir();
+  try {
+    const stateFile = join(dir, "state.json");
+    const stateStore = new StateStore(stateFile);
+    const logger = new Logger({ runsDir: join(dir, "runs"), filename: "flaky.log" });
+    const state = stateStore.load();
+
+    const config = {
+      githubRepo: "test/repo",
+      targetRepo: dir,
+      testCommand: "npm test"
+    };
+
+    // Case 1: All 5 runs pass (no flaky tests)
+    let openedPrs = 0;
+    let gh = {
+      pullMain: async () => {},
+      createOrCheckoutBranch: async () => {},
+      commitAndPush: async () => {},
+      openPr: async () => {
+        openedPrs += 1;
+        return { prNumber: 1, prUrl: "url" };
+      },
+      runCmd: async () => ({ stdout: "", stderr: "" })
+    };
+
+    await runTick({
+      config,
+      stateStore,
+      state,
+      logger,
+      sleep: async () => {},
+      deps: {
+        gh,
+        runTestRun: async () => ({ passed: true, failedTests: [], stdout: "", stderr: "" }),
+        getNpmOutdated: async () => ({}),
+        listUnlabeledIssues: async () => [],
+        sonar: { fetchOpenIssues: async () => [] }
+      }
+    });
+
+    assert.equal(openedPrs, 0, "No PR should be opened when all runs pass");
+    let logText = readFileSync(logger.logFile, "utf8");
+    assert.match(logText, /no flaky tests found/);
+
+    // Case 2: All 5 runs fail (consistent failure, not flaky - runs do not disagree!)
+    openedPrs = 0;
+    const loggerFail = new Logger({ runsDir: join(dir, "runs"), filename: "flaky-all-fail.log" });
+    await runTick({
+      config,
+      stateStore,
+      state,
+      logger: loggerFail,
+      sleep: async () => {},
+      deps: {
+        gh,
+        runTestRun: async () => ({ passed: false, failedTests: ["consistently-broken"], stdout: "", stderr: "✖ consistently-broken" }),
+        getNpmOutdated: async () => ({}),
+        listUnlabeledIssues: async () => [],
+        sonar: { fetchOpenIssues: async () => [] }
+      }
+    });
+
+    assert.equal(openedPrs, 0, "No PR should be opened when all runs fail consistently");
+    let logTextFail = readFileSync(loggerFail.logFile, "utf8");
+    assert.match(logTextFail, /no flaky tests found/);
+
+    // Case 3: Runs disagree (e.g. 1 fail, 4 passes) -> reported as flaky!
+    openedPrs = 0;
+    const loggerDisagree = new Logger({ runsDir: join(dir, "runs"), filename: "flaky-disagree.log" });
+    let runCount = 0;
+    await runTick({
+      config,
+      stateStore,
+      state,
+      logger: loggerDisagree,
+      sleep: async () => {},
+      deps: {
+        gh,
+        runTestRun: async () => {
+          runCount += 1;
+          if (runCount === 3) {
+            return { passed: false, failedTests: ["intermittent-test"], stdout: "", stderr: "✖ intermittent-test" };
+          }
+          return { passed: true, failedTests: [], stdout: "", stderr: "" };
+        },
+        fixFlakyTest: async () => {},
+        getNpmOutdated: async () => ({}),
+        listUnlabeledIssues: async () => [],
+        sonar: { fetchOpenIssues: async () => [] }
+      }
+    });
+
+    assert.equal(openedPrs, 1, "PR should be opened when runs disagree and fix passes verification");
+    let logTextDisagree = readFileSync(loggerDisagree.logFile, "utf8");
+    assert.match(logTextDisagree, /recorded flaky test "intermittent-test"/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a patch update with failing tests opens no PR", async () => {
+  const dir = makeTempDir();
+  try {
+    const stateFile = join(dir, "state.json");
+    const stateStore = new StateStore(stateFile);
+    const logger = new Logger({ runsDir: join(dir, "runs"), filename: "deps-fail.log" });
+    const state = stateStore.load();
+
+    const config = {
+      githubRepo: "test/repo",
+      targetRepo: dir,
+      testCommand: "npm test"
+    };
+
+    let prOpened = false;
+
+    await runTick({
+      config,
+      stateStore,
+      state,
+      logger,
+      sleep: async () => {},
+      deps: {
+        listUnlabeledIssues: async () => [],
+        getNpmOutdated: async () => ({
+          "failing-pkg": { current: "1.2.0", wanted: "1.2.1", latest: "1.2.1" }
+        }),
+        installPackage: async () => {},
+        gh: {
+          pullMain: async () => {},
+          createOrCheckoutBranch: async () => {},
+          commitAndPush: async () => {},
+          openPr: async () => {
+            prOpened = true;
+            return { prNumber: 99, prUrl: "url" };
+          },
+          runTests: async () => false, // Tests fail!
+          runCmd: async () => ({ stdout: "", stderr: "" })
+        },
+        runTestRun: async () => ({ passed: true, failedTests: [], stdout: "", stderr: "" }),
+        sonar: { fetchOpenIssues: async () => [] }
+      }
+    });
+
+    assert.equal(prOpened, false, "Patch update with failing tests must open no PR");
+    const savedState = stateStore.load();
+    assert.equal(savedState.jobs.deps.processed["failing-pkg@1.2.1"].status, "tests_failed");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the report lists every job", async () => {
+  const dir = makeTempDir();
+  try {
+    const stateFile = join(dir, "state.json");
+    const stateStore = new StateStore(stateFile);
+    const logger = new Logger({ runsDir: join(dir, "runs"), filename: "report-all-jobs.log" });
+    const state = stateStore.load();
+
+    const config = {
+      githubRepo: "test/repo",
+      targetRepo: dir,
+      testCommand: "npm test"
+    };
+
+    await runTick({
+      config,
+      stateStore,
+      state,
+      logger,
+      sleep: async () => {},
+      deps: {
+        listUnlabeledIssues: async () => [
+          { number: 42, title: "Docs typo in README", body: "Please fix", labels: [] }
+        ],
+        addIssueLabel: async () => {},
+        classifyIssue: async () => "docs",
+        getNpmOutdated: async () => ({
+          "safe-pkg": { current: "2.0.0", wanted: "2.0.1", latest: "2.0.1" }
+        }),
+        installPackage: async () => {},
+        gh: {
+          pullMain: async () => {},
+          createOrCheckoutBranch: async () => {},
+          commitAndPush: async () => {},
+          openPr: async () => ({ prNumber: 501, prUrl: "https://github.com/test/repo/pull/501" }),
+          runTests: async () => true,
+          runCmd: async () => ({ stdout: "", stderr: "" })
+        },
+        runTestRun: async () => ({ passed: true, failedTests: [], stdout: "", stderr: "" }),
+        sonar: { fetchOpenIssues: async () => [] }
+      }
+    });
+
+    const reportPath = join(dir, "runs", `morning-report-${new Date().toISOString().slice(0, 10)}.md`);
+    assert.ok(existsSync(reportPath), "Morning report must exist");
+    const content = readFileSync(reportPath, "utf8");
+
+    // Every job must be listed
+    assert.match(content, /## 1\. Triage/);
+    assert.match(content, /## 2\. Deps/);
+    assert.match(content, /## 3\. Flaky test/);
+    assert.match(content, /## 4\. SonarQube/);
+    assert.match(content, /## 5\. Report/);
+
+    // Each job must have the required sections
+    for (const jobName of ["1. Triage", "2. Deps", "3. Flaky test", "4. SonarQube", "5. Report"]) {
+      const jobRegex = new RegExp(`## ${jobName}[\\s\\S]*?### What it did[\\s\\S]*?### PR Links[\\s\\S]*?### What was skipped and why[\\s\\S]*?### What needs my attention`);
+      assert.match(content, jobRegex, `Job "${jobName}" must contain all required sections`);
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

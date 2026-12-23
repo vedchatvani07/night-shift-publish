@@ -283,30 +283,79 @@ export function writeMorningReport({ state, runsDir = "runs", logger }) {
   const dateStr = new Date().toISOString().slice(0, 10);
   const reportPath = join(runsDir, `morning-report-${dateStr}.md`);
 
+  const triageJob = state.jobs?.triage ?? { whatItDid: "Not run or skipped.", prLinks: [], skipped: "Not run.", attention: "None" };
+  const depsJob = state.jobs?.deps ?? { whatItDid: "Not run or skipped.", prLinks: [], skipped: "Not run.", attention: "None" };
+  const flakyJob = state.jobs?.flakyTest ?? { whatItDid: "Not run or skipped.", prLinks: [], skipped: "No flaky tests found.", attention: "None" };
+  
   const entries = Object.values(state.issues ?? {});
   const fixed = entries.filter((e) => e.status === "fixed");
   const failed = entries.filter((e) => e.status === "failed");
   const needsMe = entries.filter((e) => e.status === "needs_me" || e.status === "in_progress");
 
-  const formatList = (items) =>
-    items.length === 0
-      ? "- None\n"
-      : items
-          .map((i) => `- **${i.issueKey}**${i.prUrl ? ` (${i.prUrl})` : ""}${i.lastError ? ` — ${i.lastError}` : ""}`)
-          .join("\n") + "\n";
+  const formatPrLinks = (links) => (links && links.length > 0 ? links.map(l => `- ${l}`).join("\n") : "None");
+  const formatIssues = (items) => items.length === 0 ? "None" : items.map(i => `- \`${i.issueKey}\`${i.prUrl ? ` ([PR](${i.prUrl}))` : ""}${i.lastError ? ` — ${i.lastError}` : ""}`).join("\n");
 
   const md = [
     `# Night Shift Morning Report (${dateStr})`,
     "",
-    `Started: ${state.startedAt}`,
+    `Started: ${state.startedAt ?? "N/A"}`,
     `Last run: ${state.lastRunAt ?? "N/A"}`,
     "",
     `## Fixed (${fixed.length})`,
-    formatList(fixed),
+    fixed.length === 0 ? "- None\n" : fixed.map((i) => `- **${i.issueKey}**${i.prUrl ? ` (${i.prUrl})` : ""}${i.lastError ? ` — ${i.lastError}` : ""}`).join("\n") + "\n",
     `## Failed (${failed.length})`,
-    formatList(failed),
+    failed.length === 0 ? "- None\n" : failed.map((i) => `- **${i.issueKey}**${i.prUrl ? ` (${i.prUrl})` : ""}${i.lastError ? ` — ${i.lastError}` : ""}`).join("\n") + "\n",
     `## Needs Me (${needsMe.length})`,
-    formatList(needsMe)
+    needsMe.length === 0 ? "- None\n" : needsMe.map((i) => `- **${i.issueKey}**${i.prUrl ? ` (${i.prUrl})` : ""}${i.lastError ? ` — ${i.lastError}` : ""}`).join("\n") + "\n",
+    "## 1. Triage",
+    `### What it did`,
+    triageJob.whatItDid,
+    `### PR Links`,
+    formatPrLinks(triageJob.prLinks),
+    `### What was skipped and why`,
+    triageJob.skipped,
+    `### What needs my attention`,
+    triageJob.attention,
+    "",
+    "## 2. Deps",
+    `### What it did`,
+    depsJob.whatItDid,
+    `### PR Links`,
+    formatPrLinks(depsJob.prLinks),
+    `### What was skipped and why`,
+    depsJob.skipped,
+    `### What needs my attention`,
+    depsJob.attention,
+    "",
+    "## 3. Flaky test",
+    `### What it did`,
+    flakyJob.whatItDid,
+    `### PR Links`,
+    formatPrLinks(flakyJob.prLinks),
+    `### What was skipped and why`,
+    flakyJob.skipped,
+    `### What needs my attention`,
+    flakyJob.attention,
+    "",
+    "## 4. SonarQube",
+    `### What it did`,
+    `Processed SonarQube open issues: ${fixed.length} fixed, ${failed.length} failed, ${needsMe.length} needing attention.`,
+    `### PR Links`,
+    formatPrLinks(fixed.map(i => i.prUrl).filter(Boolean)),
+    `### What was skipped and why`,
+    `Skipped issues already resolved or bypassed.`,
+    `### What needs my attention`,
+    formatIssues(needsMe.concat(failed)),
+    "",
+    "## 5. Report",
+    `### What it did`,
+    `Generated morning report at ${reportPath}.`,
+    `### PR Links`,
+    "None",
+    `### What was skipped and why`,
+    "None",
+    `### What needs my attention`,
+    "None"
   ].join("\n");
 
   writeFileSync(reportPath, md, "utf8");
