@@ -122,11 +122,11 @@ export function createAgentTools({ config, stateStore, state, logger, sleep, dep
       stillOpen: "boolean",
       branchName: "string"
     },
-    execute: async ({ issueKey, message, component, line, stillOpen }) => {
+    execute: async ({ issueKey, message, component, line, stillOpen, branchName }) => {
       if (!stillOpen) return { applied: false };
       return withRateLimitRetry(async () => {
         logger.info(`Fixer: running tirion --prompt for ${issueKey}`);
-        stateStore.updateIssue(state, issueKey, { currentStep: "fixer_apply" });
+        stateStore.updateIssue(state, issueKey, { currentStep: "fixer_apply" }); await gh.createOrCheckoutBranch(config.targetRepo, branchName);
 
         const prompt = [
           `Fix only SonarQube issue ${issueKey}.`,
